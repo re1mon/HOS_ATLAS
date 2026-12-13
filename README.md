@@ -1,5 +1,7 @@
 # HOS ATLAS — Visual Reference Intelligence
 
+![HOS ATLAS presentation](docs/screenshoots/HOS_ATLAS_EAGLE.gif)
+
 HOS ATLAS is a local AI tagging system for Eagle. It analyzes reference images and proposes searchable tags for visual properties such as media type, art medium, lighting, face contrast ratio, composition, depth of field, palette, mood, environment, and shape hierarchy.
 
 The core workflow is:
@@ -160,4 +162,5 @@ When a complete runtime release is available, the split release can also be rebu
 ```powershell
 .\scripts\prepare_atlas_release.ps1 -CreateZip
 ```
+
 

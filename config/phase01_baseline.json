@@ -1,0 +1,15 @@
+{
+  "status": "validated-for-phase02",
+  "active_prompt_version": "vision-lab-v2",
+  "active_model": "qwen2.5vl:3b",
+  "tag_strategy": "descriptive_model_output_plus_deterministic_atlas_normalization",
+  "comparison_runs": ["vision-lab-v2", "vision-lab-v3", "vision-lab-v4"],
+  "reason": "Prompt v2 retained broader tag coverage in the 12-image frequency comparison; v4 overused some labels and left more categories empty.",
+  "human_validation": {
+    "status": "approved",
+    "image_count": 12,
+    "quality": "very good",
+    "hallucinations_identified": 0
+  },
+  "next_review": "ATLAS Vocabulary phase"
+}

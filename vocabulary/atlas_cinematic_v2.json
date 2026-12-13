@@ -1,0 +1,261 @@
+{
+  "name": "HOS ATLAS Controlled Cinematic Vocabulary",
+  "version": "2.1",
+  "status": "phase-02-review",
+  "purpose": "Canonical, explainable terminology for cinematic, photographic, CG and VFX reference analysis.",
+  "compatibility_note": "Independent ATLAS vocabulary informed by common filmmaking terminology and publicly described cinematic search categories. It is not a copy of a proprietary keyword database.",
+  "categories": {
+    "framing": {
+      "cardinality": "single",
+      "terms": [
+        {"id": "extreme-wide", "label": "Extreme wide shot", "aliases": ["ews", "extreme long shot"], "definition": "Subject is small within a broad environment."},
+        {"id": "wide", "label": "Wide shot", "aliases": ["long shot", "full shot"], "definition": "Subject and meaningful surrounding environment are visible."},
+        {"id": "medium-wide", "label": "Medium wide shot", "aliases": ["medium long shot", "cowboy shot"], "definition": "A subject is framed with substantial surrounding context."},
+        {"id": "medium", "label": "Medium shot", "aliases": ["mid shot"], "definition": "A subject occupies a moderate portion of the frame."},
+        {"id": "medium-close-up", "label": "Medium close-up", "aliases": ["mcu"], "definition": "A subject is framed from approximately chest or shoulder level upward."},
+        {"id": "close-up", "label": "Close-up", "aliases": ["cu"], "definition": "A face, object or detail dominates the frame."},
+        {"id": "extreme-close-up", "label": "Extreme close-up", "aliases": ["ecu", "detail shot"], "definition": "A small facial or object detail dominates the frame."},
+        {"id": "insert", "label": "Insert", "aliases": ["cut-in"], "definition": "A detail isolated for narrative or informational emphasis."}
+      ]
+    },
+    "camera_angle": {
+      "cardinality": "multi",
+      "terms": [
+        {"id": "eye-level", "label": "Eye level", "aliases": ["frontal", "straight-on"], "definition": "Camera is approximately level with the primary subject viewpoint."},
+        {"id": "high-angle", "label": "High angle", "aliases": ["looking down"], "definition": "Camera looks downward from above the subject."},
+        {"id": "low-angle", "label": "Low angle", "aliases": ["looking up"], "definition": "Camera looks upward from below the subject."},
+        {"id": "overhead", "label": "Overhead", "aliases": ["top-down", "bird's-eye"], "definition": "Camera looks substantially downward toward the scene."},
+        {"id": "profile", "label": "Profile", "aliases": ["side view"], "definition": "Primary subject is viewed substantially from the side."},
+        {"id": "over-the-shoulder", "label": "Over the shoulder", "aliases": ["ots"], "definition": "A foreground shoulder or head frames another subject or view."},
+        {"id": "oblique", "label": "Oblique angle", "aliases": ["dutch angle", "canted"], "definition": "Horizon or camera orientation is visibly tilted."}
+      ]
+    },
+    "lens_category": {
+      "cardinality": "single",
+      "terms": [
+        {"id": "fisheye", "label": "Fisheye", "aliases": [], "definition": "Strong ultra-wide distortion is visibly apparent."},
+        {"id": "ultra-wide", "label": "Ultra wide", "aliases": ["very wide"], "definition": "Very broad field of view with wide-angle perspective cues."},
+        {"id": "wide", "label": "Wide", "aliases": ["wide-angle"], "definition": "Broad field of view with visible wide-angle cues."},
+        {"id": "normal", "label": "Normal", "aliases": ["standard perspective"], "definition": "Perspective appears neither distinctly wide nor telephoto."},
+        {"id": "long", "label": "Long lens", "aliases": ["long-focus"], "definition": "Compressed perspective or narrower field of view is apparent."},
+        {"id": "telephoto", "label": "Telephoto", "aliases": ["tele"], "definition": "Strong perspective compression or distant subject isolation is apparent."},
+        {"id": "unknown", "label": "Unknown", "aliases": ["indeterminate", "not enough evidence"], "definition": "The image does not support a reliable lens category."}
+      ]
+    },
+    "depth_of_field": {
+      "cardinality": "single",
+      "terms": [
+        {"id": "shallow", "label": "Shallow depth of field", "aliases": ["thin focus"], "definition": "A narrow depth range is sharp while other regions are visibly defocused."},
+        {"id": "moderate", "label": "Moderate depth of field", "aliases": [], "definition": "Some depth range is sharp with visible but limited defocus."},
+        {"id": "deep", "label": "Deep depth of field", "aliases": ["deep focus"], "definition": "A substantial foreground-to-background range appears sharp."},
+        {"id": "indeterminate", "label": "Indeterminate depth of field", "aliases": ["unknown"], "definition": "The image does not support a reliable depth-of-field estimate."}
+      ]
+    },
+    "composition": {
+      "cardinality": "multi",
+      "terms": [
+        {"id": "centered", "label": "Centered", "aliases": ["central framing"], "definition": "Primary subject or visual weight is centered."},
+        {"id": "symmetrical", "label": "Symmetrical", "aliases": ["symmetry"], "definition": "Balanced visual structure is apparent around an axis."},
+        {"id": "rule-of-thirds", "label": "Rule of thirds", "aliases": [], "definition": "Primary visual elements align approximately with thirds divisions."},
+        {"id": "negative-space", "label": "Negative space", "aliases": ["empty space"], "definition": "Open space is a significant compositional element."},
+        {"id": "layered", "label": "Layered", "aliases": ["depth layers"], "definition": "Foreground, middle ground and background form readable layers."},
+        {"id": "diagonal", "label": "Diagonal", "aliases": ["diagonal composition"], "definition": "Strong diagonal lines or directional arrangement organize the frame."},
+        {"id": "leading-lines", "label": "Leading lines", "aliases": [], "definition": "Lines or perspective cues direct attention through the frame."},
+        {"id": "silhouette", "label": "Silhouette", "aliases": ["backlit silhouette"], "definition": "Subject reads primarily as a dark shape against a brighter field."},
+        {"id": "foreground-frame", "label": "Foreground frame", "aliases": ["frame within frame"], "definition": "A foreground element frames the main subject or view."}
+      ]
+    },
+    "shape_hierarchy": {
+      "cardinality": "single",
+      "terms": [
+        {"id": "clear", "label": "Clear shape hierarchy", "aliases": ["strong hierarchy", "defined hierarchy"], "definition": "Large, medium and small visual masses form a readable hierarchy of attention."},
+        {"id": "moderate", "label": "Moderate shape hierarchy", "aliases": ["usable hierarchy", "some hierarchy"], "definition": "A scale relationship is visible, but the large, medium and small masses are not strongly separated."},
+        {"id": "unclear", "label": "Unclear shape hierarchy", "aliases": ["weak hierarchy", "fragmented hierarchy"], "definition": "The image does not show a reliably readable large, medium and small shape relationship."}
+      ]
+    },
+    "lighting": {
+      "cardinality": "multi",
+      "terms": [
+        {"id": "natural", "label": "Natural light", "aliases": ["daylight", "sunlight"], "definition": "Light appears primarily sourced from the sun or ambient environment."},
+        {"id": "practical", "label": "Practical light", "aliases": ["visible practical"], "definition": "A visible lamp, fixture or source appears to motivate illumination."},
+        {"id": "soft", "label": "Soft light", "aliases": ["diffused light"], "definition": "Shadows and transitions appear broad or gently diffused."},
+        {"id": "hard", "label": "Hard light", "aliases": ["direct light"], "definition": "Shadows and transitions appear sharp or strongly defined."},
+        {"id": "high-key", "label": "High key", "aliases": ["bright low-shadow"], "definition": "Overall scene is bright with limited deep shadow."},
+        {"id": "low-key", "label": "Low key", "aliases": ["dark", "dim"], "definition": "Scene is dominated by dark tones and substantial shadow."},
+        {"id": "backlight", "label": "Backlight", "aliases": ["back lit"], "definition": "Primary light appears to come from behind the subject."},
+        {"id": "side-light", "label": "Side light", "aliases": ["side lit"], "definition": "Primary light appears to come from the side of the subject."},
+        {"id": "top-light", "label": "Top light", "aliases": ["overhead lighting"], "definition": "Primary light appears to come from above."},
+        {"id": "ambient", "label": "Ambient light", "aliases": ["environmental light"], "definition": "Illumination appears broadly distributed by the environment."},
+        {"id": "motivated", "label": "Motivated light", "aliases": [], "definition": "Lighting appears visually motivated by a visible or plausible scene source."},
+        {"id": "overcast", "label": "Overcast light", "aliases": ["cloudy light"], "definition": "Outdoor light appears broadly diffused by cloud cover."}
+      ]
+    },
+    "color": {
+      "cardinality": "multi",
+      "terms": [
+        {"id": "warm", "label": "Warm palette", "aliases": ["amber", "orange"], "definition": "Warm hues are visually dominant."},
+        {"id": "cool", "label": "Cool palette", "aliases": ["blue", "cyan"], "definition": "Cool hues are visually dominant."},
+        {"id": "neutral", "label": "Neutral palette", "aliases": ["balanced color"], "definition": "No strong warm or cool color bias is apparent."},
+        {"id": "monochrome", "label": "Monochrome", "aliases": ["black and white"], "definition": "Image is effectively limited to one hue family or grayscale."},
+        {"id": "muted", "label": "Muted palette", "aliases": ["subdued"], "definition": "Colors appear restrained or softly saturated."},
+        {"id": "desaturated", "label": "Desaturated", "aliases": ["low saturation"], "definition": "Color intensity is visibly reduced."},
+        {"id": "high-saturation", "label": "High saturation", "aliases": ["vivid"], "definition": "Color intensity is visibly strong."},
+        {"id": "high-contrast", "label": "High contrast", "aliases": [], "definition": "Tonal separation between light and dark regions is strong."},
+        {"id": "low-contrast", "label": "Low contrast", "aliases": [], "definition": "Tonal separation is restrained or compressed."}
+      ]
+    },
+    "mood": {
+      "cardinality": "multi",
+      "terms": [
+        {"id": "tense", "label": "Tense", "aliases": ["urgent"], "definition": "The image suggests pressure, danger or unresolved anticipation."},
+        {"id": "calm", "label": "Calm", "aliases": ["peaceful"], "definition": "The image suggests quiet, stability or low tension."},
+        {"id": "ominous", "label": "Ominous", "aliases": ["threatening"], "definition": "The image suggests impending danger or unease."},
+        {"id": "melancholic", "label": "Melancholic", "aliases": ["sad", "somber"], "definition": "The image suggests sadness, loss or reflective heaviness."},
+        {"id": "isolated", "label": "Isolated", "aliases": ["lonely"], "definition": "The subject or setting suggests separation or solitude."},
+        {"id": "intimate", "label": "Intimate", "aliases": ["personal"], "definition": "The image suggests closeness, privacy or emotional proximity."},
+        {"id": "epic", "label": "Epic", "aliases": ["grand", "large-scale"], "definition": "The image suggests scale, grandeur or heightened spectacle."},
+        {"id": "mysterious", "label": "Mysterious", "aliases": ["enigmatic"], "definition": "The image withholds information or suggests unresolved meaning."},
+        {"id": "clinical", "label": "Clinical", "aliases": ["sterile", "controlled"], "definition": "The image suggests institutional, sterile or controlled conditions."}
+      ]
+    },
+    "environment": {
+      "cardinality": "multi",
+      "terms": [
+        {"id": "interior", "label": "Interior", "aliases": ["indoors", "room"], "definition": "The primary setting is inside a built or enclosed space."},
+        {"id": "exterior", "label": "Exterior", "aliases": ["outdoors", "outside"], "definition": "The primary setting is outside or open to the sky."},
+        {"id": "urban", "label": "Urban", "aliases": ["city"], "definition": "Built city or dense settlement context is apparent."},
+        {"id": "industrial", "label": "Industrial", "aliases": ["factory", "infrastructure"], "definition": "Industrial structures, equipment or infrastructure dominate."},
+        {"id": "rural", "label": "Rural", "aliases": ["field", "countryside"], "definition": "Agricultural, open countryside or non-urban setting is apparent."},
+        {"id": "forest", "label": "Forest", "aliases": ["woodland"], "definition": "Dense trees or woodland environment is apparent."},
+        {"id": "desert", "label": "Desert", "aliases": ["arid"], "definition": "Dry, sparsely vegetated landscape is apparent."},
+        {"id": "water", "label": "Water environment", "aliases": ["ocean", "lake", "underwater"], "definition": "Water is a major environmental element."},
+        {"id": "space", "label": "Space", "aliases": ["outer space"], "definition": "Spaceflight or extraterrestrial environment is visually apparent."},
+        {"id": "abstract", "label": "Abstract", "aliases": ["nonrepresentational"], "definition": "No conventional physical environment can be reliably identified."}
+      ]
+    },
+    "materials_and_surface": {
+      "cardinality": "multi",
+      "terms": [
+        {"id": "wet", "label": "Wet surface", "aliases": ["rain-slick"], "definition": "Visible moisture or wet reflective surface is apparent."},
+        {"id": "metal", "label": "Metal", "aliases": ["metallic"], "definition": "Metallic objects or surfaces are visually significant."},
+        {"id": "concrete", "label": "Concrete", "aliases": ["cement"], "definition": "Concrete or cement surfaces are visually significant."},
+        {"id": "glass", "label": "Glass", "aliases": ["transparent surface"], "definition": "Glass or transparent rigid surfaces are visually significant."},
+        {"id": "wood", "label": "Wood", "aliases": ["timber"], "definition": "Wooden surfaces or structures are visually significant."},
+        {"id": "fabric", "label": "Fabric", "aliases": ["cloth", "textile"], "definition": "Fabric or textile surfaces are visually significant."},
+        {"id": "dust", "label": "Dust", "aliases": ["powder"], "definition": "Dust or suspended particulate matter is visually apparent."},
+        {"id": "smoke", "label": "Smoke", "aliases": ["smoke haze"], "definition": "Smoke is visually apparent in the image."},
+        {"id": "foam", "label": "Foam", "aliases": ["whitewater foam"], "definition": "Foam or froth is visually apparent."}
+      ]
+    },
+    "optical_effects": {
+      "cardinality": "multi",
+      "terms": [
+        {"id": "flare", "label": "Lens flare", "aliases": ["flare"], "definition": "Visible internal lens reflection or flare is apparent."},
+        {"id": "bloom", "label": "Bloom", "aliases": ["halation glow"], "definition": "Bright areas visibly bleed or glow into surrounding regions."},
+        {"id": "haze", "label": "Haze", "aliases": ["atmospheric haze"], "definition": "A veil of particulate or atmospheric scattering is apparent."},
+        {"id": "motion-blur", "label": "Motion blur", "aliases": ["movement blur"], "definition": "Subject or camera motion produces visible blur."},
+        {"id": "bokeh", "label": "Bokeh", "aliases": ["defocused highlights"], "definition": "Defocused highlights form visible out-of-focus shapes."},
+        {"id": "anamorphic-streak", "label": "Anamorphic streak", "aliases": ["horizontal streak flare"], "definition": "Distinctive horizontal streaking associated with anamorphic flare is apparent."},
+        {"id": "vignette", "label": "Vignette", "aliases": ["edge darkening"], "definition": "Image edges are visibly darker than the center."},
+        {"id": "none-visible", "label": "No visible optical effect", "aliases": ["none", "no effect"], "definition": "No notable optical effect is visually apparent."}
+      ]
+    },
+    "media_type": {
+      "cardinality": "single",
+      "terms": [
+        {"id": "photography", "label": "Photography", "aliases": ["photo", "photograph"], "definition": "Image appears to be a photographic capture."},
+        {"id": "film-frame", "label": "Film frame", "aliases": ["film still", "movie frame"], "definition": "Image appears to be a frame from a motion picture."},
+        {"id": "television-frame", "label": "Television frame", "aliases": ["tv frame"], "definition": "Image appears to be a frame from television or streaming content."},
+        {"id": "animation-frame", "label": "Animation frame", "aliases": ["animated frame"], "definition": "Image appears to be a frame from animation."},
+        {"id": "concept-art", "label": "Concept art", "aliases": ["concept artwork"], "definition": "Image appears to be visual development or concept artwork."},
+        {"id": "illustration", "label": "Illustration", "aliases": [], "definition": "Image appears to be a standalone illustration."},
+        {"id": "painting", "label": "Painting", "aliases": [], "definition": "Image appears to reproduce or depict a painting."},
+        {"id": "drawing", "label": "Drawing", "aliases": ["sketch"], "definition": "Image appears to reproduce or depict a drawing or sketch."},
+        {"id": "matte-painting", "label": "Matte painting", "aliases": [], "definition": "Image appears to be a matte painting or environment painting."},
+        {"id": "3d-render", "label": "3D render", "aliases": ["cg render", "cgi"], "definition": "Image appears to be a rendered 3D or CG image."},
+        {"id": "game-screenshot", "label": "Game screenshot", "aliases": ["game capture"], "definition": "Image appears to be captured from an interactive game."},
+        {"id": "graphic-design", "label": "Graphic design", "aliases": ["design graphic"], "definition": "Image appears to be a graphic or designed composition."},
+        {"id": "contact-sheet", "label": "Contact sheet", "aliases": ["contact sheet", "thumbnail sheet", "grid sheet"], "definition": "Image contains multiple reference frames or thumbnails arranged as a review grid."},
+        {"id": "unknown", "label": "Unknown media type", "aliases": ["indeterminate"], "definition": "The visible image does not support a reliable media classification."}
+      ]
+    },
+    "art_medium": {
+      "cardinality": "single",
+      "terms": [
+        {"id": "oil-painting", "label": "Oil painting", "aliases": ["oil"], "definition": "Visible artwork appears to use oil-painting characteristics."},
+        {"id": "acrylic", "label": "Acrylic painting", "aliases": [], "definition": "Visible artwork appears to use acrylic-painting characteristics."},
+        {"id": "watercolor", "label": "Watercolor", "aliases": ["water colour"], "definition": "Visible artwork appears to use watercolor characteristics."},
+        {"id": "gouache", "label": "Gouache", "aliases": [], "definition": "Visible artwork appears to use gouache characteristics."},
+        {"id": "ink", "label": "Ink", "aliases": ["ink drawing"], "definition": "Visible artwork appears to use ink marks or washes."},
+        {"id": "pencil", "label": "Pencil", "aliases": ["graphite"], "definition": "Visible artwork appears to use pencil or graphite marks."},
+        {"id": "charcoal", "label": "Charcoal", "aliases": [], "definition": "Visible artwork appears to use charcoal marks."},
+        {"id": "collage", "label": "Collage", "aliases": [], "definition": "Visible artwork appears assembled from combined materials or images."},
+        {"id": "digital-painting", "label": "Digital painting", "aliases": ["digital art"], "definition": "Visible artwork appears digitally painted."},
+        {"id": "3d-art", "label": "3D artwork", "aliases": ["3d artwork"], "definition": "Visible artwork appears to be a 3D-created image."},
+        {"id": "mixed-media", "label": "Mixed media", "aliases": [], "definition": "Visible artwork appears to combine multiple media."},
+        {"id": "unknown", "label": "Unknown art medium", "aliases": ["indeterminate"], "definition": "Artwork is apparent but its medium is not reliably visible."}
+      ]
+    },
+    "art_style": {
+      "cardinality": "multi",
+      "terms": [
+        {"id": "realistic", "label": "Realistic", "aliases": [], "definition": "Artwork uses a visibly reality-oriented depiction."},
+        {"id": "stylized", "label": "Stylized", "aliases": [], "definition": "Artwork visibly departs from literal realism through deliberate stylization."},
+        {"id": "painterly", "label": "Painterly", "aliases": [], "definition": "Brushwork or painted surface character is visually prominent."},
+        {"id": "impressionistic", "label": "Impressionistic", "aliases": [], "definition": "Artwork uses visibly impressionistic color or mark-making characteristics."},
+        {"id": "expressionistic", "label": "Expressionistic", "aliases": [], "definition": "Artwork visibly emphasizes subjective or emotionally distorted expression."},
+        {"id": "surreal", "label": "Surreal", "aliases": [], "definition": "Artwork combines visibly dreamlike or improbable imagery."},
+        {"id": "abstract", "label": "Abstract", "aliases": [], "definition": "Artwork is primarily nonrepresentational or abstracted."},
+        {"id": "graphic", "label": "Graphic", "aliases": [], "definition": "Artwork uses visibly graphic shapes, blocks or designed edges."},
+        {"id": "minimalist", "label": "Minimalist", "aliases": [], "definition": "Artwork uses deliberately reduced visual elements."},
+        {"id": "cartoon", "label": "Cartoon", "aliases": [], "definition": "Artwork uses cartoon-like simplified depiction."},
+        {"id": "anime-manga", "label": "Anime or manga", "aliases": ["anime", "manga"], "definition": "Artwork visibly uses anime or manga conventions."},
+        {"id": "comic-book", "label": "Comic book", "aliases": ["comic"], "definition": "Artwork visibly uses comic-book conventions."},
+        {"id": "photorealistic", "label": "Photorealistic", "aliases": [], "definition": "Artwork is visibly rendered to imitate photographic realism."},
+        {"id": "atmospheric-concept-art", "label": "Atmospheric concept art", "aliases": [], "definition": "Concept artwork emphasizes cinematic atmosphere and environment design."},
+        {"id": "matte-painting-style", "label": "Matte-painting style", "aliases": [], "definition": "Artwork visibly resembles a cinematic matte-painting environment treatment."},
+        {"id": "unknown", "label": "Unknown art style", "aliases": ["indeterminate"], "definition": "Artwork is apparent but no reliable broad style family can be assigned."}
+      ]
+    },
+    "face_contrast_ratio": {
+      "cardinality": "single",
+      "terms": [
+        {"id": "one-to-one", "label": "1:1 face contrast", "aliases": ["1:1"], "definition": "Face light side and shadow side are approximately equal in measured image luminance."},
+        {"id": "one-point-five-to-one", "label": "1.5:1 face contrast", "aliases": ["1.5:1"], "definition": "Face light side is approximately one and a half times the shadow side in measured image luminance."},
+        {"id": "two-to-one", "label": "2:1 face contrast", "aliases": ["2:1"], "definition": "Face light side is approximately twice the shadow side in measured image luminance."},
+        {"id": "two-point-five-to-one", "label": "2.5:1 face contrast", "aliases": ["2.5:1"], "definition": "Face light side is approximately two and a half times the shadow side in measured image luminance."},
+        {"id": "three-to-one", "label": "3:1 face contrast", "aliases": ["3:1"], "definition": "Face light side is approximately three times the shadow side in measured image luminance."},
+        {"id": "four-to-one", "label": "4:1 face contrast", "aliases": ["4:1"], "definition": "Face light side is approximately four times the shadow side in measured image luminance."},
+        {"id": "eight-to-one", "label": "8:1 face contrast", "aliases": ["8:1"], "definition": "Face light side is approximately eight times the shadow side in measured image luminance."},
+        {"id": "sixteen-to-one", "label": "16:1 face contrast", "aliases": ["16:1"], "definition": "Face light side is approximately sixteen times the shadow side in measured image luminance."}
+      ]
+    },
+    "major_key": {
+      "cardinality": "single",
+      "terms": [
+        {"id": "low", "label": "Low major key", "aliases": ["low key overall value"], "definition": "Dark values occupy the dominant overall proportion."},
+        {"id": "medium", "label": "Medium major key", "aliases": ["middle key", "medium key"], "definition": "Middle values occupy the dominant overall proportion."},
+        {"id": "high", "label": "High major key", "aliases": ["high key overall value"], "definition": "Light values occupy the dominant overall proportion."}
+      ]
+    },
+    "minor_key": {
+      "cardinality": "single",
+      "terms": [
+        {"id": "low", "label": "Low minor key / low contrast", "aliases": ["low contrast"], "definition": "The image has a restrained internal value range."},
+        {"id": "medium", "label": "Medium minor key / medium contrast", "aliases": ["medium contrast"], "definition": "The image has a moderate internal value range."},
+        {"id": "high", "label": "High minor key / high contrast", "aliases": ["high contrast"], "definition": "The image has a broad internal value range."}
+      ]
+    }
+  },
+  "special_values": {
+    "unknown": "Insufficient evidence; do not make a claim.",
+    "not_visible": "The relevant feature may exist but is not visible in this image.",
+    "not_applicable": "The category does not apply to this image."
+  },
+  "provenance_rules": {
+    "measured": ["resolution", "aspect_ratio", "brightness", "contrast", "sharpness", "dominant_colors"],
+    "inferred": ["framing", "camera_angle", "lens_category", "depth_of_field", "composition", "shape_hierarchy", "lighting", "color", "mood", "environment", "materials_and_surface", "optical_effects", "media_type", "art_medium", "art_style"],
+    "verified": ["production_credits", "camera_model", "lens_model", "release_year"],
+    "unknown": ["any field without sufficient visual or documentary evidence"]
+  }
+}

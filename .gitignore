@@ -1,0 +1,31 @@
+# Local Eagle data, cache, job state, and applied-tag logs
+output/packages/
+
+# Built distribution artifacts are kept locally and uploaded as release assets
+output/releases/
+
+# Local runtime/model copies, if restored for development
+models/
+third_party/
+config/ollama_home/
+
+# Temporary files and Python build artifacts
+temp/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Local calibration/review data
+atlas_review_corrections.json
+PROJECT_BRIEF.md
+*_corrections.json
+*_feedback.json
+*_job_state.json
+*_apply_log.json
+*.sqlite
+
+# Local reports and generated previews
+/output/ATLAS_*.html
+/output/ATLAS_*.json
+/output/ATLAS_*.csv
+/output/ATLAS_*.txt

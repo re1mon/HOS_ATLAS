@@ -1,0 +1,66 @@
+{
+  "name": "HOS ATLAS Cinematic Vocabulary",
+  "version": "1.0-draft",
+  "purpose": "A controlled vocabulary for local visual-reference analysis.",
+  "compatibility_note": "Inspired by publicly described cinematic search categories such as framing, lighting, color, composition, camera, lens, location and emotion. This is an independent ATLAS vocabulary, not a copy of a proprietary keyword database.",
+  "categories": {
+    "subjects": {
+      "type": "multi",
+      "examples": ["person", "group", "vehicle", "animal", "architecture", "landscape", "prop", "creature"]
+    },
+    "environment": {
+      "type": "multi",
+      "examples": ["interior", "exterior", "urban", "industrial", "rural", "forest", "desert", "water", "space", "abstract"]
+    },
+    "framing": {
+      "type": "single",
+      "examples": ["extreme-wide", "wide", "medium-wide", "medium", "medium-close-up", "close-up", "extreme-close-up", "insert"]
+    },
+    "camera_angle": {
+      "type": "multi",
+      "examples": ["eye-level", "high-angle", "low-angle", "bird's-eye", "worm's-eye", "profile", "overhead", "oblique"]
+    },
+    "lens_category": {
+      "type": "single",
+      "examples": ["fisheye", "ultra-wide", "wide", "normal", "long", "telephoto", "unknown"]
+    },
+    "depth_of_field": {
+      "type": "single",
+      "examples": ["shallow", "moderate", "deep", "indeterminate"]
+    },
+    "composition": {
+      "type": "multi",
+      "examples": ["centered", "symmetrical", "rule-of-thirds", "negative-space", "layered", "diagonal", "leading-lines", "silhouette", "foreground-frame"]
+    },
+    "lighting": {
+      "type": "multi",
+      "examples": ["natural", "practical", "soft", "hard", "high-key", "low-key", "backlight", "side-light", "top-light", "ambient", "motivated", "overcast"]
+    },
+    "color": {
+      "type": "multi",
+      "examples": ["warm", "cool", "neutral", "monochrome", "muted", "desaturated", "high-saturation", "high-contrast", "low-contrast"]
+    },
+    "mood": {
+      "type": "multi",
+      "examples": ["tense", "calm", "ominous", "melancholic", "euphoric", "isolated", "intimate", "epic", "mysterious", "clinical"]
+    },
+    "materials_and_surface": {
+      "type": "multi",
+      "examples": ["wet", "dry", "metal", "concrete", "glass", "wood", "fabric", "organic", "dust", "smoke", "foam"]
+    },
+    "optical_effects": {
+      "type": "multi",
+      "examples": ["flare", "bloom", "haze", "motion-blur", "bokeh", "anamorphic-streak", "vignette", "none-visible"]
+    },
+    "motion": {
+      "type": "multi",
+      "examples": ["static", "pan", "tilt", "tracking", "dolly", "handheld", "zoom", "motion-indeterminate"]
+    }
+  },
+  "provenance_rules": {
+    "measured": ["resolution", "aspect_ratio", "brightness", "contrast", "sharpness", "dominant_colors"],
+    "inferred": ["framing", "camera_angle", "lens_category", "depth_of_field", "composition", "lighting", "mood", "optical_effects", "motion"],
+    "verified": ["production_credits", "camera_model", "lens_model", "release_year"],
+    "unknown": ["any_field_without_sufficient_visual_or_documentary_evidence"]
+  }
+}

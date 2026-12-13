@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "image_sha256": "f4a25b8c4b63d259d937f45ab827b688266e197db8064247eea55572c2325b62",
+      "filename": "1917.2019_0026.png",
+      "current_major": "low",
+      "current_minor": "low",
+      "brightness": 13.7,
+      "contrast": 9.73,
+      "calibration": {
+        "major": "low",
+        "minor": "medium",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "8371e3d9de2e32f8040107d1fc9b30748b484d3b5bea7801c5408fce78044932",
+      "filename": "1917.2019_0069.png",
+      "current_major": "low",
+      "current_minor": "low",
+      "brightness": 40.51,
+      "contrast": 23.3,
+      "calibration": {
+        "major": "medium",
+        "minor": "high",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "09f20500afde6edcb78366f6c2a5951d6abf49184a573c42f77510819f0ad9cc",
+      "filename": "1917.2019_0076.png",
+      "current_major": "medium",
+      "current_minor": "medium",
+      "brightness": 129.83,
+      "contrast": 54.94,
+      "calibration": {
+        "major": "medium",
+        "minor": "low",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "8aa8efd02e77a3ce4df4574dab36e7af1c05aa7016c9dcc2ac451ba612e3b33d",
+      "filename": "1917.2019_0077.png",
+      "current_major": "medium",
+      "current_minor": "medium",
+      "brightness": 103.86,
+      "contrast": 35.91,
+      "calibration": {
+        "major": "medium",
+        "minor": "low",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "5ddce99a2801cc0994a4e2f7b491cfcc66203a2357e58581ac7850faed89d10e",
+      "filename": "1917.2019_0169.png",
+      "current_major": "low",
+      "current_minor": "medium",
+      "brightness": 29.18,
+      "contrast": 33.35,
+      "calibration": {
+        "major": "medium",
+        "minor": "high",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "5cfe7d98905ed643a0cdf988a85acb24128e977441753466aaf2e24a3c3d3396",
+      "filename": "43 (504).jpg",
+      "current_major": "low",
+      "current_minor": "high",
+      "brightness": 59.25,
+      "contrast": 63.35,
+      "calibration": {
+        "major": "high",
+        "minor": "high",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "962075a5c1a31618f1e092d7d260b84fa697f46cfe358fc61a331788f1cbf791",
+      "filename": "Blade_Runner_2049_0029.png",
+      "current_major": "medium",
+      "current_minor": "high",
+      "brightness": 126.58,
+      "contrast": 64.74,
+      "calibration": {
+        "major": "medium",
+        "minor": "medium",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "dbe7473ac1e73476162c445e0f948e153636ac6a74a92c5ff6adcaa5ac672eff",
+      "filename": "Blade_Runner_2049_0074.png",
+      "current_major": "low",
+      "current_minor": "low",
+      "brightness": 58.84,
+      "contrast": 27.42,
+      "calibration": {
+        "major": "medium",
+        "minor": "medium",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "e726b08c7d21f063ee9048572e1da101e20b72106c143e28799b2c9ede3992b9",
+      "filename": "Blade_Runner_2049_0123.png",
+      "current_major": "low",
+      "current_minor": "low",
+      "brightness": 38.63,
+      "contrast": 25.59,
+      "calibration": {
+        "major": "medium",
+        "minor": "medium",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "86dd351857992254bdbc73ee60bb8300b89fc7cc53f16f21e0fb6bbd5ea44493",
+      "filename": "Sicario.2015_0058.png",
+      "current_major": "medium",
+      "current_minor": "medium",
+      "brightness": 97.07,
+      "contrast": 54.09,
+      "calibration": {
+        "major": "medium",
+        "minor": "medium",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "5c9a8a7fa8bc5f6b738fbbc28b5284f73fcb0d01fe5b397e7057e0c3bd278d87",
+      "filename": "Sicario.2015_0162.png",
+      "current_major": "low",
+      "current_minor": "low",
+      "brightness": 36.98,
+      "contrast": 22.55,
+      "calibration": {
+        "major": "medium",
+        "minor": "medium",
+        "note": ""
+      }
+    },
+    {
+      "image_sha256": "75dd9c592c22897f511ced2a709a0c348334ce8630306da2fc1ee4b6271a8f3e",
+      "filename": "Sicario.2015_0202.png",
+      "current_major": "low",
+      "current_minor": "low",
+      "brightness": 28.52,
+      "contrast": 23.16,
+      "calibration": {
+        "major": "low",
+        "minor": "medium",
+        "note": ""
+      }
+    }
+  ]
+}

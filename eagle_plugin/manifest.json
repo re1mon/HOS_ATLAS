@@ -1,0 +1,19 @@
+{
+  "id": "54cb9b6c-0e2e-48b4-a14b-f0c2df8a2086",
+  "version": "1.0.0",
+  "platform": "win",
+  "arch": "x64",
+  "name": "HOS ATLAS Tagging",
+  "logo": "logo.png",
+  "keywords": ["visual reference", "AI tagging", "cinematography"],
+  "devTools": false,
+  "main": {
+    "url": "index.html",
+    "width": 720,
+    "height": 760,
+    "minWidth": 600,
+    "minHeight": 600,
+    "resizable": true,
+    "runAfterInstall": false
+  }
+}

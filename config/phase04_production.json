@@ -1,0 +1,14 @@
+{
+  "status": "review",
+  "database": "database/atlas_phase03.sqlite",
+  "review_report": "output/ATLAS_CINEMA_REVIEW.html",
+  "records": 12,
+  "verified_records": 0,
+  "policy": {
+    "verified_requires_documented_source": true,
+    "film_equipment_is_not_shot_equipment": true,
+    "unknown_values_are_preserved": true,
+    "external_provider_is_not_required_for_local_intake": true
+  },
+  "next_decision": "Validate the intake/provenance board, then choose documented sources for selected film records."
+}

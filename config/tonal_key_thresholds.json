@@ -1,0 +1,6 @@
+{
+  "method": "ATLAS image-derived baseline",
+  "major_key": {"low_below_mean_luminance": 85, "high_at_or_above_mean_luminance": 170},
+  "minor_key": {"low_below_grayscale_std": 30, "high_at_or_above_grayscale_std": 60},
+  "note": "These are operational starting thresholds for review, not universal cinematography laws."
+}

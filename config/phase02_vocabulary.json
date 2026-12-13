@@ -1,0 +1,10 @@
+{
+  "status": "review",
+  "vocabulary_file": "vocabulary/atlas_cinematic_v2.json",
+  "review_report": "output/ATLAS_VOCABULARY_REVIEW.html",
+  "categories": 11,
+  "canonical_terms": 92,
+  "normalizer": "atlas_lab.vocabulary.normalize_term",
+  "tagger_integration": "atlas_lab.tagging.canonicalize_tags",
+  "next_decision": "approve, rename, remove or add terminology before Phase 03"
+}

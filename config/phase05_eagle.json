@@ -1,0 +1,14 @@
+{
+  "status": "review",
+  "api_base_url": "http://localhost:41595",
+  "plan": "output/atlas_eagle_plan.json",
+  "review_report": "output/ATLAS_EAGLE_REVIEW.html",
+  "write_enabled": false,
+  "current_api_available": false,
+  "safety": {
+    "read_only_checkpoint": true,
+    "preserve_existing_tags": true,
+    "explicit_user_approval_required_for_writes": true,
+    "no_eagle_item_modified": true
+  }
+}

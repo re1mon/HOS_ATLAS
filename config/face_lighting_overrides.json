@@ -1,0 +1,5 @@
+{
+  "exclude_filenames": {
+    "43 (504).jpg": "User-confirmed false positive: detector box is on background equipment, not the face."
+  }
+}

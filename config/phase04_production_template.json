@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "image_sha256": "REPLACE_WITH_IMAGE_SHA256",
+      "source_key": "source-name-or-document-id",
+      "source_url": "https://example.invalid/documented-source",
+      "source_kind": "official-interview|studio-notes|reputable-database|manual-review",
+      "status": "partial",
+      "retrieved_utc": "2026-12-12T00:00:00+00:00",
+      "payload": {
+        "movie_title": {"value": "Example title", "provenance": "verified", "confidence": 1.0, "evidence": "Documented source states the title.", "source_url": "https://example.invalid/documented-source", "scope": "film"},
+        "release_year": {"value": null, "provenance": "unknown", "confidence": null, "evidence": "", "scope": "film"},
+        "director": {"value": null, "provenance": "unknown", "confidence": null, "evidence": "", "scope": "film"},
+        "cinematographer": {"value": null, "provenance": "unknown", "confidence": null, "evidence": "", "scope": "film"},
+        "production_designer": {"value": null, "provenance": "unknown", "confidence": null, "evidence": "", "scope": "film"},
+        "colorist": {"value": null, "provenance": "unknown", "confidence": null, "evidence": "", "scope": "film"},
+        "genre": {"value": [], "provenance": "unknown", "confidence": null, "evidence": "", "scope": "film"},
+        "camera_models": {"value": null, "provenance": "unknown", "confidence": null, "evidence": "Film-level equipment is not a shot-level claim.", "scope": "shot"},
+        "lens_models": {"value": null, "provenance": "unknown", "confidence": null, "evidence": "Film-level equipment is not a shot-level claim.", "scope": "shot"},
+        "recording_format": {"value": null, "provenance": "unknown", "confidence": null, "evidence": "", "scope": "shot"},
+        "production_aspect_ratio": {"value": null, "provenance": "unknown", "confidence": null, "evidence": "", "scope": "shot"}
+      }
+    }
+  ]
+}

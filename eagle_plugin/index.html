@@ -1,0 +1,488 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>HOS ATLAS — Visual Reference Intelligence</title>
+<style>
+  :root { --ink: #f2f2f2; --muted: #a4a4a4; --panel: #111; --panel-2: #1b1b1b; --line: #363636; --green: #f2f2f2; --amber: #c3c3c3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 18px; background: #000; color: var(--ink); font: 13px system-ui, sans-serif; }
+  .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .kicker { margin: 0 0 5px; color: #bdbdbd; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+  h1 { margin: 0; font-size: 23px; letter-spacing: -.02em; }
+  h2 { margin: 0; font-size: 14px; }
+  p { color: var(--muted); line-height: 1.45; }
+  .mark { color: var(--green); font-weight: 700; font-size: 12px; white-space: nowrap; }
+  .panel { margin-top: 12px; padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .scope-name { color: var(--green); font-size: 12px; }
+  .engine-state { display: inline-flex; align-items: center; gap: 7px; }
+  .status-dot { width: 9px; height: 9px; display: inline-block; border-radius: 50%; background: #d3a700; box-shadow: 0 0 0 2px rgba(211,167,0,.15); }
+  .status-dot.red { background: #d34b4b; box-shadow: 0 0 0 2px rgba(211,75,75,.15); }
+  .status-dot.yellow { background: #d3a700; box-shadow: 0 0 0 2px rgba(211,167,0,.15); }
+  .status-dot.green { background: #57b86a; box-shadow: 0 0 0 2px rgba(87,184,106,.15); }
+  .actions { display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; padding-bottom: 1px; }
+  button { flex: 0 0 auto; padding: 7px 9px; border: 1px solid #777; border-radius: 4px; background: #3a3a3a; color: #fff; cursor: pointer; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  button.secondary { background: #242424; border-color: #555; }
+  button:disabled { opacity: .42; cursor: default; }
+  #status { margin: 11px 0 0; color: var(--green); min-height: 19px; }
+  .progress-track { height: 7px; margin-top: 12px; overflow: hidden; background: #0d1114; border-radius: 8px; }
+  #progress { width: 0; height: 100%; background: #d6d6d6; transition: width .25s ease; }
+  .progress-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 7px; color: var(--muted); font-size: 12px; }
+  .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .result-card { min-width: 0; padding: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; }
+  .result-card img { width: 100%; height: 150px; object-fit: cover; background: #080808; border-radius: 4px; margin-bottom: 8px; }
+  .selection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 12px; }
+  .selection-card { min-width: 0; padding: 8px; background: #171717; border: 1px solid #303030; border-radius: 4px; }
+  .selection-card img { width: 100%; height: 92px; object-fit: cover; background: #080808; border-radius: 3px; margin-bottom: 6px; }
+  .selection-card b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+  .selection-card .remove-item { width: 100%; margin-top: 7px; padding: 5px 7px; font-size: 11px; }
+  .result-card b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .result-card p { margin: 6px 0; }
+  .tag { display: inline-block; margin: 2px 3px 2px 0; padding: 4px 6px; background: #343434; color: #f1f1f1; border-radius: 3px; font-size: 11px; }
+  .missing { color: var(--amber); }
+  .error { color: #d0d0d0; }
+  input.search-input { width: min(720px, 100%); padding: 10px; background: #080808; color: #fff; border: 1px solid #555; border-radius: 4px; }
+</style>
+<header class="topbar"><h1>ATLAS Tagging</h1></header>
+<section class="panel engine-panel"><div class="panel-head"><h2>0. Local engine</h2><span class="engine-state"><i id="engineIndicator" class="status-dot red" title="Unavailable"></i><span id="engineStatus" class="scope-name">Unavailable</span></span></div><p id="engineDetail">Choose the ATLAS runtime folder before starting the server.</p><div class="actions"><button id="runtimeChoose" class="secondary">Choose Runtime Folder</button><button id="engineRetry" class="secondary">Start server</button><button id="engineRestart" class="secondary">Restart server</button><button id="engineStop" class="secondary" disabled>Stop engine</button><button id="dataChoose" class="secondary">Choose Cache Folder</button><button id="cacheClear" class="secondary">Clear Cache</button></div><p>Runtime: <span id="runtimeLocation">Not configured</span></p><p>Cache: <span id="dataLocation">Not configured</span></p></section>
+<section class="panel"><div class="panel-head"><h2>1. Choose scope</h2><span id="scopeName" class="scope-name">No scope selected</span></div><div class="actions"><button id="addSelected" class="secondary">Add Selected</button><button id="folder" class="secondary">Current folder</button><button id="library" class="secondary">Full library</button><button id="clearSelection" class="secondary">Clear selection</button></div><p>Add or remove individual images before creating tags. Nothing will change in Eagle until you apply the changes.</p></section>
+<section class="panel"><div class="panel-head"><h2>2. Create and review</h2><span id="progressLabel">Waiting</span></div><div class="actions"><button id="preview">Create AI tags</button><button id="jobControl" class="secondary" disabled>Resume job</button><button id="apply" class="secondary" disabled>Apply to Eagle</button></div><div class="progress-track"><div id="progress"></div></div><div class="progress-meta"><span id="status">Ready for an Eagle selection.</span><span id="progressCount">0 / 0</span></div></section>
+<section class="panel"><div class="panel-head"><h2>Results</h2><span id="resultCount" class="scope-name">No results yet</span></div><main id="results"><p>Select a scope, then choose Preview tags.</p></main></section>
+<script>
+  const bridge = 'http://127.0.0.1:18765';
+  let selected = [];
+  let searchScope = [];
+  let lastPreview = null;
+  let previousJob = null;
+  let activeJobId = null;
+  let dataRoot = localStorage.getItem('atlas-cache-root') || localStorage.getItem('atlas-data-root') || '';
+  let engineProcess = null;
+  let engineRoot = null;
+  let spawnProcess = null;
+  let fileSystem = null;
+  try {
+    const pathModule = require('path');
+    spawnProcess = require('child_process').spawn;
+    fileSystem = require('fs');
+    engineRoot = pathModule.resolve(__dirname, '..');
+  } catch (error) { /* Node APIs may be unavailable in restricted Eagle builds. */ }
+  let runtimeRoot = localStorage.getItem('atlas-runtime-root') || engineRoot || '';
+  const status = document.querySelector('#status');
+  const results = document.querySelector('#results');
+  const jobControl = document.querySelector('#jobControl');
+  const engineStatus = document.querySelector('#engineStatus');
+  const engineIndicator = document.querySelector('#engineIndicator');
+  const engineDetail = document.querySelector('#engineDetail');
+  const engineRetry = document.querySelector('#engineRetry');
+  const engineRestart = document.querySelector('#engineRestart');
+  const engineStop = document.querySelector('#engineStop');
+  const runtimeChoose = document.querySelector('#runtimeChoose');
+  const dataChoose = document.querySelector('#dataChoose');
+  const cacheClear = document.querySelector('#cacheClear');
+  const addSelected = document.querySelector('#addSelected');
+  const clearSelection = document.querySelector('#clearSelection');
+  const dataLocation = document.querySelector('#dataLocation');
+  const runtimeLocation = document.querySelector('#runtimeLocation');
+  const scopeButtons = [document.querySelector('#preview')];
+  const scopeName = document.querySelector('#scopeName');
+  const progress = document.querySelector('#progress');
+  const progressLabel = document.querySelector('#progressLabel');
+  const progressCount = document.querySelector('#progressCount');
+  const resultCount = document.querySelector('#resultCount');
+  function setEngineIndicator(state, label) {
+    if (!engineIndicator) return;
+    engineIndicator.className = 'status-dot ' + state;
+    engineIndicator.title = label;
+  }
+  dataLocation.textContent = dataRoot || 'Not configured';
+  runtimeLocation.textContent = runtimeRoot || 'Not configured';
+  function esc(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function analysisPath(item) {
+    const candidates = [item.filePath, item.fileURL, item.thumbnailPath];
+    return candidates.find(path => path && !String(path).toLowerCase().endsWith('.undefined')) || candidates.find(Boolean) || '';
+  }
+  function imageSource(item) {
+    const candidate = item.thumbnailURL || item.thumbnailPath || item.fileURL || item.filePath || '';
+    if (!candidate) return '';
+    if (String(candidate).startsWith('file://')) return candidate;
+    if (/^[A-Za-z]:\\/.test(String(candidate))) return 'file:///' + String(candidate).replace(/\\/g, '/');
+    return candidate;
+  }
+  function bridgeItem(item) {
+    return {id: item.id, name: item.name, filePath: analysisPath(item), fileURL: item.fileURL || '', thumbnailPath: item.thumbnailPath || '', thumbnailURL: item.thumbnailURL || '', tags: item.tags || []};
+  }
+  async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try { return await fetch(url, Object.assign({}, options, {signal: controller.signal})); }
+    finally { clearTimeout(timer); }
+  }
+  function showProgress(done, total, label) {
+    const percent = total ? Math.min(100, Math.round((done / total) * 100)) : 0;
+    progress.style.width = percent + '%';
+    progressCount.textContent = done + ' / ' + total;
+    if (label) progressLabel.textContent = label;
+  }
+  function renderSelection(items) {
+    resultCount.textContent = items.length + ' item(s) in scope';
+    if (items.length > 100) {
+      results.innerHTML = '<div class="result-card"><b>' + items.length + ' images selected</b><p>Selection editing is available for small review batches. Use Add selected images or Clear selection to change the scope.</p></div>';
+      return;
+    }
+    results.innerHTML = '<div class="selection-grid">' + items.map((item, index) => {
+      const source = imageSource(item);
+      return `<article class="selection-card">${source ? `<img src="${esc(source)}" alt="${esc(item.name)}">` : ''}<b title="${esc(item.name)}">${esc(item.name)}</b><button class="secondary remove-item" data-index="${index}">Remove</button></article>`;
+    }).join('') + '</div>' || '<p>No Eagle items found in this scope.</p>';
+    results.querySelectorAll('.remove-item').forEach(button => button.addEventListener('click', () => {
+      selected.splice(Number(button.dataset.index), 1);
+      scopeName.textContent = selected.length ? 'Custom selection' : 'No scope selected';
+      status.textContent = selected.length + ' image(s) ready.';
+      showProgress(0, selected.length, 'Ready');
+      renderSelection(selected);
+    }));
+  }
+  function renderScopeSummary(label, count) {
+    resultCount.textContent = count + ' item(s) in scope';
+    results.innerHTML = '<div class="result-card"><b>' + esc(label) + '</b><p>' + count + ' image(s) are ready for analysis.</p><p>Click Preview tags to begin. Results will appear here when the analysis completes.</p></div>';
+  }
+  function renderPreview(items) {
+    resultCount.textContent = items.length + ' analyzed item(s)';
+    results.innerHTML = '<div class="result-grid">' + items.map(item => `<article class="result-card">${imageSource(item) ? `<img src="${esc(imageSource(item))}" alt="${esc(item.name)}">` : ''}<b>${esc(item.name)}</b><p>Existing: ${esc((item.existing_tags || []).join(', ') || 'none')}</p><p class="${item.analysis_available ? '' : 'missing'}">${esc(item.reason || item.error || (item.analysis_available ? 'Analyzed by local ATLAS engine' : 'Not analyzed'))}</p><div>${(item.proposed_tags || []).map(tag => `<span class="tag">${esc(tag.label || tag.id)}</span>`).join('') || '<span class="missing">No proposed tags</span>'}</div></article>`).join('') + '</div>';
+  }
+  function setEngineReady(ready, detail) {
+    scopeButtons.forEach(button => button.disabled = !ready);
+    engineStop.disabled = !ready;
+    engineRetry.disabled = false;
+    engineRetry.textContent = ready ? 'Server running' : 'Start server';
+    engineRestart.disabled = false;
+    engineStatus.textContent = ready ? 'Ready' : 'Unavailable';
+    setEngineIndicator(ready ? 'green' : 'red', ready ? 'Ready' : 'Unavailable');
+    engineDetail.textContent = detail;
+  }
+  function runtimeMissing(root) {
+    if (!root || !fileSystem) return ['runtime folder'];
+    const required = ['atlas_lab\\server.py', 'third_party\\python\\python.exe', 'third_party\\ollama\\ollama.exe', 'models'];
+    return required.filter(relative => !fileSystem.existsSync(root + '\\' + relative));
+  }
+  async function checkEngine() {
+    engineRetry.disabled = false;
+    setEngineIndicator('yellow', 'Checking');
+    engineStatus.textContent = 'Checking…';
+    engineDetail.textContent = 'Connecting to the project-local ATLAS engine.';
+    try {
+      const response = await fetchWithTimeout(bridge + '/api/health', {}, 2500);
+      const health = await response.json();
+      if (!response.ok || !health.ready) throw new Error('Engine did not report ready');
+      setEngineReady(true, 'Local analysis is ready. No external service is required.');
+    } catch (error) {
+      await startEngine();
+    }
+  }
+  async function startEngine() {
+    if (!spawnProcess || !fileSystem || !runtimeRoot) {
+      setEngineReady(false, 'Choose the ATLAS Runtime Folder before starting the server.');
+      return;
+    }
+    const missing = runtimeMissing(runtimeRoot);
+    if (missing.length) {
+      setEngineReady(false, 'Runtime folder is incomplete. Missing: ' + missing.join(', ') + '.');
+      return;
+    }
+    engineStatus.textContent = 'Starting…';
+    setEngineIndicator('yellow', 'Starting');
+    engineDetail.textContent = 'Starting the project-local engine for this session.';
+    try {
+      const bundledPython = runtimeRoot + '\\third_party\\python\\python.exe';
+      const pythonCommand = fileSystem && fileSystem.existsSync(bundledPython) ? bundledPython : 'python';
+      const env = Object.assign({}, process.env, {PYTHONPATH: runtimeRoot + ';' + runtimeRoot + '\\third_party\\python;' + runtimeRoot + '\\third_party\\opencv_4_13', OLLAMA_MODELS: runtimeRoot + '\\models', USERPROFILE: runtimeRoot + '\\config\\ollama_home', TEMP: runtimeRoot + '\\temp', TMP: runtimeRoot + '\\temp'});
+      engineProcess = spawnProcess(pythonCommand, ['-m', 'atlas_lab.server', '--root', runtimeRoot, '--port', '18765'], {cwd: runtimeRoot, env, windowsHide: true});
+      engineProcess.on('error', () => setEngineReady(false, 'The local engine could not start.'));
+      for (let attempt = 0; attempt < 20; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 300));
+        try {
+          const response = await fetch(bridge + '/api/health');
+          const health = await response.json();
+          if (response.ok && health.ready) { setEngineReady(true, 'Local analysis is ready for this session.'); return; }
+        } catch (error) { /* still starting */ }
+      }
+      setEngineReady(false, 'The local engine did not become ready.');
+    } catch (error) {
+      setEngineReady(false, 'The local engine could not start: ' + error.message);
+    }
+  }
+  async function restartEngine() {
+    engineRestart.disabled = true;
+    engineRetry.disabled = true;
+    engineStop.disabled = true;
+    engineStatus.textContent = 'Restarting…';
+    setEngineIndicator('yellow', 'Restarting');
+    engineDetail.textContent = 'Restarting the project-local engine for this session.';
+    try {
+      try { await fetchWithTimeout(bridge + '/api/shutdown', {method: 'POST'}, 2500); } catch (error) { /* server may already be stopped */ }
+      if (engineProcess && !engineProcess.killed) engineProcess.kill();
+      engineProcess = null;
+      await new Promise(resolve => setTimeout(resolve, 300));
+      await startEngine();
+    } finally {
+      engineRestart.disabled = false;
+    }
+  }
+  async function stopEngine() {
+    engineStop.disabled = true;
+    engineDetail.textContent = 'Stopping the local engine…';
+    setEngineIndicator('yellow', 'Stopping');
+    try {
+      const response = await fetch(bridge + '/api/shutdown', {method: 'POST'});
+      const result = await response.json();
+      if (!response.ok || !result.stopped) throw new Error(result.error || 'Engine could not stop');
+      if (engineProcess && !engineProcess.killed) engineProcess.kill();
+      engineProcess = null;
+      setEngineReady(false, 'Engine stopped. Check connection to start it again.');
+      status.textContent = 'Local engine stopped.';
+    } catch (error) {
+      engineStop.disabled = false;
+      engineDetail.textContent = error.message;
+    }
+  }
+  async function saveSharedDataRoot() {
+    if (!dataRoot) return;
+    try { await fetch(bridge + '/api/eagle/config', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({data_root:dataRoot})}); } catch (error) { /* search plugin can retain its previous setting */ }
+  }
+  async function refresh() {
+    selected = await eagle.item.getSelected();
+    scopeName.textContent = 'Selected images';
+    status.textContent = selected.length + ' image(s) ready.';
+    showProgress(0, selected.length, 'Ready');
+    renderSelection(selected);
+  }
+  async function addSelectedImages() {
+    try {
+      const additions = await eagle.item.getSelected();
+      const byId = new Map(selected.map(item => [item.id, item]));
+      additions.forEach(item => byId.set(item.id, item));
+      selected = [...byId.values()];
+      scopeName.textContent = selected.length ? 'Custom selection' : 'No scope selected';
+      status.textContent = selected.length + ' image(s) ready.';
+      showProgress(0, selected.length, 'Ready');
+      renderSelection(selected);
+    } catch (error) {
+      status.innerHTML = '<span class="error">' + esc(error.message) + '</span>';
+    }
+  }
+  async function preview() {
+    if (!selected.length) await refresh();
+    if (!selected.length) return;
+      status.textContent = 'Starting local ATLAS job…';
+    try {
+      const jobBody = JSON.stringify({data_root: dataRoot, items: selected.map(bridgeItem)});
+      const response = await fetchWithTimeout(bridge + '/api/eagle/start-job', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: jobBody });
+      const started = await response.json();
+      if (!response.ok || !started.started) throw new Error(started.error || 'Could not start ATLAS job');
+      if (started.orphaned_cache_removed) status.textContent = 'Removed ' + started.orphaned_cache_removed + ' orphaned cache record(s). Starting analysis…';
+      activeJobId = started.job_id;
+      let trackedJobId = started.job_id;
+      jobControl.disabled = false;
+      jobControl.textContent = 'Pause job';
+      let payload;
+      while (true) {
+        await new Promise(resolve => setTimeout(resolve, 800));
+        let jobResponse;
+        try {
+          jobResponse = await fetchWithTimeout(bridge + '/api/eagle/job/' + trackedJobId);
+        } catch (bridgeError) {
+          status.textContent = 'ATLAS bridge lost. Restarting and resuming from cache…';
+          await startEngine();
+          const recoveryResponse = await fetchWithTimeout(bridge + '/api/eagle/start-job', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: jobBody });
+          const recovered = await recoveryResponse.json();
+          if (!recoveryResponse.ok || !recovered.started) throw new Error(recovered.error || 'ATLAS bridge could not recover');
+          trackedJobId = recovered.job_id;
+          activeJobId = recovered.job_id;
+          continue;
+        }
+        const job = await jobResponse.json();
+        const modelStarting = job.model_status === 'starting' || job.model_status === 'checking';
+        showProgress(job.completed, job.total, modelStarting ? 'Starting model' : (job.status === 'running' ? 'Analyzing' : job.status));
+        status.textContent = job.current ? job.current : (modelStarting ? 'Starting local vision model…' : 'Working locally…');
+        if (job.status === 'failed') throw new Error(job.error || 'ATLAS job failed');
+        if (job.status === 'paused') {
+          previousJob = job;
+          activeJobId = null;
+          jobControl.disabled = false;
+          jobControl.textContent = 'Resume job';
+          status.textContent = 'Paused. Resume when you are ready.';
+          return;
+        }
+        if (job.status === 'completed') { payload = {preview: true, items: job.items, analyzed: job.analyzed || 0, failed: job.failed || 0, unreadable: job.unreadable || 0}; break; }
+      }
+      activeJobId = null;
+      jobControl.disabled = true;
+      jobControl.textContent = 'Resume job';
+      showProgress(payload.items.length, payload.items.length, 'Complete');
+      lastPreview = payload;
+      document.querySelector('#apply').disabled = !payload.analyzed;
+      renderPreview(payload.items);
+      const warnings = [payload.failed ? payload.failed + ' failed' : '', payload.unreadable ? payload.unreadable + ' unreadable' : ''].filter(Boolean).join(' · ');
+      status.textContent = 'Preview complete: ' + payload.analyzed + ' analyzed' + (warnings ? ' · ' + warnings : '') + '. Eagle has not been changed.';
+    } catch (error) {
+      activeJobId = null;
+      jobControl.disabled = !previousJob;
+      jobControl.textContent = 'Resume job';
+      status.innerHTML = '<span class="error">' + esc(error.message) + '. Start the ATLAS local bridge first.</span>';
+    }
+  }
+  async function useCurrentFolder() {
+    try {
+      const folders = await eagle.folder.getSelected();
+      if (!folders.length) {
+        status.textContent = 'No Eagle folder is selected.';
+        return;
+      }
+      status.textContent = 'Loading folder items…';
+      selected = await eagle.item.get({folders: [folders[0].id]});
+      scopeName.textContent = folders[0].name;
+      status.textContent = selected.length + ' image(s) ready.';
+      showProgress(0, selected.length, 'Ready');
+      renderSelection(selected);
+    } catch (error) {
+      status.innerHTML = '<span class="error">' + esc(error.message) + '</span>';
+    }
+  }
+  async function useFullLibrary() {
+    try {
+      status.textContent = 'Counting Eagle library…';
+      const total = await eagle.item.countAll();
+      scopeName.textContent = 'Full library';
+      status.textContent = 'Loading ' + total + ' image(s)…';
+      try {
+        selected = await eagle.item.get({fields: ['id', 'name', 'filePath', 'fileURL', 'thumbnailPath', 'thumbnailURL', 'tags']});
+      } catch (error) {
+        selected = await eagle.item.getAll();
+      }
+      showProgress(0, selected.length, 'Ready');
+      renderScopeSummary('Full Eagle library', selected.length);
+      status.textContent = selected.length + ' image(s) ready.';
+    } catch (error) {
+      status.innerHTML = '<span class="error">' + esc(error.message) + '</span>';
+    }
+  }
+  async function checkPreviousJob() {
+    try {
+      const response = await fetch(bridge + '/api/eagle/latest-job?data_root=' + encodeURIComponent(dataRoot));
+      const job = await response.json();
+      if (job.found && job.status !== 'completed' && job.source_items && job.source_items.length) {
+        previousJob = job;
+        jobControl.disabled = false;
+        jobControl.textContent = 'Resume job';
+        status.textContent = 'Previous job found: ' + job.completed + ' / ' + job.total + '. You can resume it.';
+      }
+    } catch (error) { /* bridge may not be running yet */ }
+  }
+  addSelected.onclick = addSelectedImages;
+  clearSelection.onclick = () => {
+    selected = [];
+    scopeName.textContent = 'No scope selected';
+    status.textContent = 'Selection cleared.';
+    showProgress(0, 0, 'Waiting');
+    renderSelection(selected);
+  };
+  document.querySelector('#folder').onclick = useCurrentFolder;
+  document.querySelector('#library').onclick = useFullLibrary;
+  engineRetry.onclick = checkEngine;
+  engineRestart.onclick = restartEngine;
+  engineStop.onclick = stopEngine;
+  dataChoose.onclick = async () => {
+    try {
+      const result = await eagle.dialog.showOpenDialog({title: 'Choose ATLAS data folder', buttonLabel: 'Use this folder', properties: ['openDirectory', 'promptToCreate']});
+      if (!result.canceled && result.filePaths && result.filePaths[0]) {
+        dataRoot = result.filePaths[0];
+        localStorage.setItem('atlas-cache-root', dataRoot);
+        localStorage.setItem('atlas-data-root', dataRoot);
+        await saveSharedDataRoot();
+        dataLocation.textContent = dataRoot;
+        previousJob = null;
+        status.textContent = 'Cache folder changed. New jobs will use this location.';
+      }
+    } catch (error) { status.innerHTML = '<span class="error">' + esc(error.message) + '</span>'; }
+  };
+  cacheClear.onclick = async () => {
+    if (!dataRoot) { status.textContent = 'Choose a cache folder first.'; return; }
+    if (!confirm('Clear all ATLAS analysis cache from the selected cache folder? Eagle images and tags will not be changed.')) return;
+    try {
+      const response = await fetchWithTimeout(bridge + '/api/eagle/clear-cache', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({data_root: dataRoot})});
+      const result = await response.json();
+      if (!response.ok || !result.cleared) throw new Error(result.error || 'Cache could not be cleared');
+      previousJob = null;
+      lastPreview = null;
+      document.querySelector('#apply').disabled = true;
+      status.textContent = 'Cache cleared: ' + result.removed + ' record(s) removed.';
+    } catch (error) { status.innerHTML = '<span class="error">' + esc(error.message) + '</span>'; }
+  };
+  runtimeChoose.onclick = async () => {
+    try {
+      const result = await eagle.dialog.showOpenDialog({title: 'Choose ATLAS Runtime Folder', buttonLabel: 'Use this folder', properties: ['openDirectory']});
+      if (!result.canceled && result.filePaths && result.filePaths[0]) {
+        const candidate = result.filePaths[0];
+        const missing = runtimeMissing(candidate);
+        if (missing.length) {
+          engineDetail.textContent = 'Invalid runtime folder. Missing: ' + missing.join(', ') + '.';
+          setEngineReady(false, engineDetail.textContent);
+          return;
+        }
+        runtimeRoot = candidate;
+        localStorage.setItem('atlas-runtime-root', runtimeRoot);
+        runtimeLocation.textContent = runtimeRoot;
+        engineDetail.textContent = 'Runtime folder verified. Click Start server.';
+        status.textContent = 'ATLAS runtime configured.';
+      }
+    } catch (error) { status.innerHTML = '<span class="error">' + esc(error.message) + '</span>'; }
+  };
+  document.querySelector('#preview').onclick = preview;
+  jobControl.onclick = async () => {
+    if (activeJobId) {
+      jobControl.disabled = true;
+      jobControl.textContent = 'Pausing…';
+      status.textContent = 'Pausing after the current image…';
+      try { await fetchWithTimeout(bridge + '/api/eagle/job/' + activeJobId + '/cancel', {method: 'POST'}); }
+      catch (error) { jobControl.disabled = false; jobControl.textContent = 'Pause job'; status.innerHTML = '<span class="error">' + esc(error.message) + '</span>'; }
+      return;
+    }
+    if (previousJob) {
+      selected = await eagle.item.getByIds(previousJob.source_items.map(item => item.id));
+      await preview();
+    }
+  };
+  document.querySelector('#apply').onclick = async () => {
+    if (!lastPreview || !confirm('Apply the previewed ATLAS tags to the selected Eagle items? Existing tags will be preserved.')) return;
+    status.textContent = 'Applying tags to Eagle…';
+    try {
+      const byId = new Map(lastPreview.items.map(item => [item.id, item]));
+      let applied = 0;
+      let skipped = 0;
+      const failures = [];
+      for (const item of selected) {
+        const previewItem = byId.get(item.id);
+        if (!previewItem || !previewItem.analysis_available) { skipped += 1; continue; }
+        try {
+          const generated = previewItem.proposed_tags.map(tag => tag.label || tag.id);
+          const replace = new Set(previewItem.replace_tags || []);
+          item.tags = [...new Set([...(item.tags || []).filter(tag => !replace.has(tag)), ...generated])];
+          await item.save();
+          applied += 1;
+        } catch (error) {
+          failures.push({name: item.name, error: error.message});
+        }
+      }
+      const report = {timestamp: new Date().toISOString(), data_root: dataRoot, selected: selected.length, applied, skipped, failed: failures.length, failures};
+      try { await fetch(bridge + '/api/eagle/apply-log', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(report)}); } catch (error) { /* local UI result remains valid */ }
+      status.textContent = 'Applied: ' + applied + ' · Skipped: ' + skipped + ' · Failed: ' + failures.length + ' · Existing tags preserved.';
+      await refresh();
+    } catch (error) {
+      status.innerHTML = '<span class="error">' + esc(error.message) + '</span>';
+    }
+  };
+  refresh().catch(error => status.textContent = error.message);
+  checkEngine().catch(error => {
+    setEngineReady(false, 'Engine check failed: ' + (error.message || error));
+  });
+  checkPreviousJob();
+  window.addEventListener('beforeunload', () => { if (engineProcess && !engineProcess.killed) engineProcess.kill(); });
+</script>
